@@ -51,4 +51,5 @@ minio server --address "localhost:9000" --console-address "localhost:9090" <some
 7. Observe no failure
 8. Revert ipv6 interface from Lo0: 
 ```
-sudo ifconfig 
+sudo ifconfig lo0 inet6 ::1 add
+```
