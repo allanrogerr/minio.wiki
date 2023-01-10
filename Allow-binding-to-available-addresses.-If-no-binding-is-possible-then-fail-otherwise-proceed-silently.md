@@ -68,15 +68,16 @@ sudo ifconfig lo0 inet6 ::1 delete
 minio server --address "localhost:9000" --console-address "localhost:9090" <some empty folder>
 ```
 4. Observe failure
-A
 ```
 Error: listen tcp [::1]:9000: bind: can't assign requested address (*net.OpError)
 ```
+A
+
 <img width="819" alt="image" src="https://user-images.githubusercontent.com/16472240/211635785-177014f4-c93b-4c3f-8745-b279abdc726e.png">
 
 B
-<img width="754" alt="image" src="https://user-images.githubusercontent.com/16472240/211644442-dc70e443-1a3a-4ec8-8130-ebe6151fa5d0.png">
 
+<img width="854" alt="image" src="https://user-images.githubusercontent.com/16472240/211646889-3c082dbb-ac68-43a7-a540-cb963349d651.png">
 
 5. Pull, checkout and build fix
 ```
@@ -101,13 +102,6 @@ sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=0
 ```
 
 B
-```
-sudo sysctl -w net.ipv6.conf.all.disable_ipv6=0
-sudo sysctl -w net.ipv6.conf.default.disable_ipv6=0
-sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=0
-```
-
-C
 ```
 sudo ifconfig lo0 inet6 ::1 add
 ```
