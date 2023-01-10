@@ -6,7 +6,7 @@ https://github.com/minio/minio/pull/16388
 # Issues
 https://github.com/minio/minio/issues/16305
 
-# Steps: Reproduce
+# Steps: Reproduce using Ubuntu(A), RHEL(B), MacOS(C)
 Linux version A
 ```
 ubuntu@minio:~$ uname -a
