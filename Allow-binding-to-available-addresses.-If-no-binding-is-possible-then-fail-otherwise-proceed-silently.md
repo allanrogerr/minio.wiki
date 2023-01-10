@@ -6,7 +6,7 @@ https://github.com/minio/minio/pull/16388
 # Issues
 https://github.com/minio/minio/issues/16305
 
-# Steps: Reproduce using Ubuntu(A), RHEL(B), MacOS(C)
+# Steps: Reproduce using Ubuntu(A), MacOS(B)
 Linux version A
 ```
 ubuntu@minio:~$ uname -a
@@ -18,18 +18,7 @@ ubuntu@minio:~/minio$ go version
 go version go1.19.4 linux/arm64
 ```
 
-Linux version B
-```
-[opc@allanroger-oci ~]$ uname -a
-Linux allanroger-oci 4.14.35-1902.8.4.el7uek.x86_64 #2 SMP Mon Dec 9 11:39:31 PST 2019 x86_64 x86_64 x86_64 GNU/Linux
-```
-go version
-```
-ubuntu@minio:~/minio$ go version
-go version go1.19.4 linux/arm64
-```
-
-MacOS C
+MacOS B
 ```
 ➜  ~ uname -a
 Darwin Allans-MBP 22.2.0 Darwin Kernel Version 22.2.0: Fri Nov 11 02:03:51 PST 2022; root:xnu-8792.61.2~4/RELEASE_ARM64_T6000 arm64
@@ -71,15 +60,6 @@ ip addr show
 
 B
 ```
-ip addr show
-sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
-sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
-sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
-ip addr show
-```
-
-C
-```
 sudo ifconfig lo0 inet6 ::1 delete
 ```
 
@@ -88,10 +68,15 @@ sudo ifconfig lo0 inet6 ::1 delete
 minio server --address "localhost:9000" --console-address "localhost:9090" <some empty folder>
 ```
 4. Observe failure
+A
 ```
 Error: listen tcp [::1]:9000: bind: can't assign requested address (*net.OpError)
 ```
 <img width="819" alt="image" src="https://user-images.githubusercontent.com/16472240/211635785-177014f4-c93b-4c3f-8745-b279abdc726e.png">
+
+B
+<img width="754" alt="image" src="https://user-images.githubusercontent.com/16472240/211644442-dc70e443-1a3a-4ec8-8130-ebe6151fa5d0.png">
+
 
 5. Pull, checkout and build fix
 ```
