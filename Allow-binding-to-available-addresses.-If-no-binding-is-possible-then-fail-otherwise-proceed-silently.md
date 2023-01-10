@@ -47,7 +47,6 @@ go install -v
 6. Run minio server with:
 ```
 minio server --address "localhost:9000" --console-address "localhost:9090" <some empty folder>
-minio server --address "[::1]:9000" --console-address "[::1]:9090" <some empty folder>
 ```
 7. Observe no failure
 8. Revert ipv6 interface from Lo0: 
@@ -57,6 +56,5 @@ sudo ifconfig lo0 inet6 ::1 add
 9. Run minio server with:
 ```
 minio server --address "localhost:9000" --console-address "localhost:9090" <some empty folder>
-minio server --address "[::1]:9000" --console-address "[::1]:9090" <some empty folder>
 ```
 10. Observe no failure
