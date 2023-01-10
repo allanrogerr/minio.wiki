@@ -7,7 +7,7 @@ https://github.com/minio/minio/pull/16388
 https://github.com/minio/minio/issues/16305
 
 # Steps: Reproduce
-Linux version
+Linux version A
 ```
 ubuntu@minio:~$ uname -a
 Linux minio 5.4.0-136-generic #153-Ubuntu SMP Thu Nov 24 15:59:04 UTC 2022 aarch64 aarch64 aarch64 GNU/Linux
@@ -16,6 +16,28 @@ go version
 ```
 ubuntu@minio:~/minio$ go version
 go version go1.19.4 linux/arm64
+```
+
+Linux version B
+```
+[opc@allanroger-oci ~]$ uname -a
+Linux allanroger-oci 4.14.35-1902.8.4.el7uek.x86_64 #2 SMP Mon Dec 9 11:39:31 PST 2019 x86_64 x86_64 x86_64 GNU/Linux
+```
+go version
+```
+ubuntu@minio:~/minio$ go version
+go version go1.19.4 linux/arm64
+```
+
+MacOS C
+```
+➜  ~ uname -a
+Darwin Allans-MBP 22.2.0 Darwin Kernel Version 22.2.0: Fri Nov 11 02:03:51 PST 2022; root:xnu-8792.61.2~4/RELEASE_ARM64_T6000 arm64
+```
+go version
+```
+➜  ~ go version
+go version go1.19.4 darwin/arm64
 ```
 
 ## Description
@@ -34,12 +56,33 @@ Error: listen tcp [::1]:9000: bind: can't assign requested address (*net.OpError
 git clone https://github.com/minio/minio.git
 cd minio
 git checkout master
+make build
 go install -v 
 ```
-2. Temporarily delete ipv6 interface from Lo0: 
+2. Temporarily disable ipv6: 
+A
+```
+ip addr show
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
+ip addr show
+```
+
+B
+```
+ip addr show
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
+ip addr show
+```
+
+C
 ```
 sudo ifconfig lo0 inet6 ::1 delete
 ```
+
 3. Run minio server with:
 ```
 minio server --address "localhost:9000" --console-address "localhost:9090" <some empty folder>
@@ -48,12 +91,15 @@ minio server --address "localhost:9000" --console-address "localhost:9090" <some
 ```
 Error: listen tcp [::1]:9000: bind: can't assign requested address (*net.OpError)
 ```
+<img width="819" alt="image" src="https://user-images.githubusercontent.com/16472240/211635785-177014f4-c93b-4c3f-8745-b279abdc726e.png">
+
 5. Pull, checkout and build fix
 ```
 git clone https://github.com/allanrogerr/minio.git
 cd minio
 git pull --all
 git checkout handle-unsupported-ipv6
+make build
 go install -v 
 ```
 6. Run minio server with:
@@ -62,11 +108,29 @@ minio server --address "localhost:9000" --console-address "localhost:9090" <some
 ```
 7. Observe no failure
 8. Revert ipv6 interface from Lo0: 
+A
+```
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=0
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=0
+sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=0
+```
+
+B
+```
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=0
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=0
+sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=0
+```
+
+C
 ```
 sudo ifconfig lo0 inet6 ::1 add
 ```
+
 9. Run minio server with:
 ```
 minio server --address "localhost:9000" --console-address "localhost:9090" <some empty folder>
 ```
+<img width="1237" alt="image" src="https://user-images.githubusercontent.com/16472240/211636624-505e3897-360e-47ab-9522-a9499a2cbd83.png">
+
 10. Observe no failure
